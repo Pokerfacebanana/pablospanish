@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b7a75">
+    <meta name="description" content="根据中文说话习惯练习西班牙语的桌面学习 App。">
+    <title>pablospanish</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="西语学习工作台">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">电脑前随时练</p>
+            <h1>pablospanish</h1>
+          </div>
+          <div class="top-actions">
+            <button id="installBtn" type="button" class="ghost small hidden">安装</button>
+            <div class="streak-panel" aria-label="今日练习统计">
+              <span id="todayCount">0</span>
+              <small>今日练</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="trainer">
+          <div class="composer">
+            <label for="phraseInput">输入你刚刚想说的中文</label>
+            <textarea id="phraseInput" rows="4" placeholder="比如：我先看一下 / 等会儿再说 / 这个不太对 / 我马上处理"></textarea>
+            <div class="controls">
+              <button id="generateBtn" type="button">生成练习</button>
+              <button id="randomBtn" type="button" class="secondary">随机一句</button>
+              <button id="saveBtn" type="button" class="ghost">保存到我的句库</button>
+            </div>
+          </div>
+
+          <article class="result-card" aria-live="polite">
+            <div class="result-header">
+              <div>
+                <p class="eyebrow">自然西语</p>
+                <h2 id="spanishLine">Déjame revisarlo primero.</h2>
+              </div>
+              <button id="speakBtn" type="button" class="icon-button" title="播放发音">▶</button>
+            </div>
+            <p id="meaningLine" class="meaning">我先看一下。</p>
+            <div id="patternTags" class="tags"></div>
+            <div class="study-status">
+              <div>
+                <small>练习状态</small>
+                <strong id="statusLine">还没练过</strong>
+              </div>
+              <div>
+                <small>下次复习</small>
+                <strong id="dueLine">今天</strong>
+              </div>
+            </div>
+            <div class="controls compact">
+              <button id="markDoneBtn" type="button">练过了</button>
+              <button id="markReviewBtn" type="button" class="secondary">加入复习</button>
+              <button id="markEasyBtn" type="button" class="ghost">太熟了</button>
+            </div>
+            <div class="practice-strip">
+              <div>
+                <small>慢读</small>
+                <strong id="slowRead">Déjame / revisarlo / primero</strong>
+              </div>
+              <div>
+                <small>替换</small>
+                <strong id="swapLine">Déjame confirmarlo primero.</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="drill-grid learning-grid">
+          <article class="panel">
+            <div class="panel-title">
+              <h2>录音回听</h2>
+              <span id="recordStatus" class="pill">未录音</span>
+            </div>
+            <p class="panel-copy">按录音，跟读当前西语句子。停止后可以立刻回听，自己判断是否够顺。</p>
+            <div class="controls compact">
+              <button id="recordBtn" type="button">开始录音</button>
+              <button id="stopRecordBtn" type="button" class="secondary" disabled>停止</button>
+              <button id="playRecordBtn" type="button" class="ghost" disabled>回听</button>
+            </div>
+            <audio id="recordingPlayer" controls></audio>
+          </article>
+
+          <article class="panel review-panel">
+            <div class="panel-title">
+              <h2>待复习</h2>
+              <span id="reviewCount" class="counter">0</span>
+            </div>
+            <div id="reviewList" class="review-list"></div>
+          </article>
+        </section>
+
+        <section class="conversation panel">
+          <div class="panel-title">
+            <h2>对话练习</h2>
+            <button id="newChatBtn" type="button" class="ghost small">换场景</button>
+          </div>
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+          <div class="chat-controls">
+            <input id="chatInput" type="text" placeholder="用西语或中文回答，比如：Estoy en ello.">
+            <button id="voiceInputBtn" type="button" class="ghost">语音输入</button>
+            <button id="sendChatBtn" type="button">发送</button>
+          </div>
+        </section>
+
+        <section class="drill-grid">
+          <article class="panel">
+            <div class="panel-title">
+              <h2>30 秒开口</h2>
+              <button id="nextDrillBtn" type="button" class="ghost small">换一组</button>
+            </div>
+            <ol id="drillList" class="drill-list"></ol>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <h2>你的说话习惯</h2>
+              <button id="resetBtn" type="button" class="ghost small">清空</button>
+            </div>
+            <div id="habitList" class="habit-list"></div>
+          </article>
+        </section>
+      </section>
+
+      <aside class="phrasebook" aria-label="快捷句库">
+        <div class="panel-title">
+          <h2>快捷句库</h2>
+          <span id="savedCount" class="counter">0</span>
+        </div>
+        <div class="searchbox">
+          <input id="searchInput" type="search" placeholder="搜索：先 / 看 / 忙 / 反馈">
+        </div>
+        <div id="phraseList" class="phrase-list"></div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
